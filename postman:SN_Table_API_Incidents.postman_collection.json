@@ -1,0 +1,277 @@
+{
+  "info": {
+    "_postman_id": "401dcebb-2707-48bc-887a-2c6d51f0cba3",
+    "name": "SN Table API - Incidents",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "61034842",
+    "_collection_link": "https://go.postman.co/collection/61034842-401dcebb-2707-48bc-887a-2c6d51f0cba3?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01 - GET Incidents (Limited)",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{username}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{instance_url}}/api/now/table/incident?sysparm_limit=5&sysparm_fields=sys_id,number,short_description,state,priority",
+          "host": [
+            "{{instance_url}}"
+          ],
+          "path": [
+            "api",
+            "now",
+            "table",
+            "incident"
+          ],
+          "query": [
+            {
+              "key": "sysparm_limit",
+              "value": "5"
+            },
+            {
+              "key": "sysparm_fields",
+              "value": "sys_id,number,short_description,state,priority"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "03 - POST Create Incident",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "const responseJson = pm.response.json();",
+              "if (responseJson.result && responseJson.result.sys_id) {",
+              "    pm.environment.set(\"inc_sys_id\", responseJson.result.sys_id);",
+              "    console.log(\"Captured inc_sys_id:\", responseJson.result.sys_id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{username}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"short_description\": \"Postman Lab: API incident creation test\",\n  \"description\": \"Created via ServiceNow Table API from Postman.\",\n  \"urgency\": \"2\",\n  \"impact\": \"2\",\n  \"caller_id\": \"abel.tuter\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{instance_url}}/api/now/table/incident",
+          "host": [
+            "{{instance_url}}"
+          ],
+          "path": [
+            "api",
+            "now",
+            "table",
+            "incident"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "04 - PATCH Update Incident",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{username}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"work_notes\": \"Updated from Postman via PATCH.\",\n  \"state\": \"2\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{instance_url}}/api/now/table/incident/{{inc_sys_id}}",
+          "host": [
+            "{{instance_url}}"
+          ],
+          "path": [
+            "api",
+            "now",
+            "table",
+            "incident",
+            "{{inc_sys_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "05 - PUT Update Incident",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{username}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"short_description\": \"Postman Lab: Updated via PUT\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{instance_url}}/api/now/table/incident/{{inc_sys_id}}",
+          "host": [
+            "{{instance_url}}"
+          ],
+          "path": [
+            "api",
+            "now",
+            "table",
+            "incident",
+            "{{inc_sys_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "06 - DELETE Incident",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{instance_url}}/api/now/table/incident/{{inc_sys_id}}",
+          "host": [
+            "{{instance_url}}"
+          ],
+          "path": [
+            "api",
+            "now",
+            "table",
+            "incident",
+            "{{inc_sys_id}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  }
+}
